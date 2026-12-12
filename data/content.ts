@@ -344,7 +344,7 @@ export const content: SiteContent = {
     mainNavLabel: "Navigation principale",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
-    monogram: "NRN",
+    monogram: "Portfolio",
     homeLinkLabel: "Ndeye Rokhaya Ndoye, retour en haut de page",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",

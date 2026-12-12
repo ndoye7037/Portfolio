@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        {/* Nom accessible = texte visible "NRN" + précision pour lecteurs d'écran. */}
+        {/* Nom accessible = texte visible "Portfolio" + précision pour lecteurs d'écran. */}
         <a href="#home" className={styles.logo}>
           {ui.monogram}
           <span className="sr-only">, {ui.homeLinkLabel}</span>
