@@ -1,8 +1,10 @@
 import { content } from "@/data/content";
+import SocialLinks from "./SocialLinks";
 import styles from "./Footer.module.css";
 
+// Présent sur toutes les pages (accueil et 404).
 export default function Footer() {
-  const { site, footer, ui } = content;
+  const { site, footer } = content;
   // Année calculée au moment du build (le site est statique).
   const year = new Date().getFullYear();
 
@@ -13,20 +15,13 @@ export default function Footer() {
           © {year} {site.name}
         </p>
 
-        <ul className={styles.links}>
-          <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
-          {/* LinkedIn affiché seulement si le lien est renseigné dans data/content.ts */}
-          {site.linkedin && (
-            <li>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                {ui.linkedinLabel}
-                <span className="sr-only"> {ui.newTabHint}</span>
-              </a>
-            </li>
-          )}
-        </ul>
+        <div className={styles.links}>
+          <a href={`mailto:${site.email}`} className={styles.email}>
+            {site.email}
+          </a>
+          {/* Icônes LinkedIn et GitHub (liens lus dans data/content.ts) */}
+          <SocialLinks variant="icons" />
+        </div>
 
         <p className={styles.note}>{footer.note}</p>
       </div>

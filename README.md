@@ -59,7 +59,7 @@ Les champs optionnels laissés à `undefined` **ne sont pas affichés** : il n'y
 
 | Je veux… | Je modifie dans `data/content.ts` |
 |---|---|
-| Ajouter mon LinkedIn | `site.linkedin: "https://…"` (le lien apparaît dans le Contact et le Footer) |
+| Changer mon LinkedIn ou mon GitHub | `site.linkedin` / `site.github` (icônes dans le Footer, liens dans À propos ; LinkedIn aussi dans Contact) |
 | Ajouter le lien GitHub de CampusManager | `github: "https://…"` dans le projet CampusManager |
 | Ajouter une photo | déposer l'image dans `public/` puis `about.photo: { src: "/photo.jpg", alt: "…", width: …, height: … }` |
 | Ajouter une capture d'écran | déposer l'image dans `public/` puis `image: { src, alt, width, height }` dans le projet |
@@ -170,7 +170,7 @@ _À compléter par Rokhaya._
 
 ## À compléter par Rokhaya
 
-- [ ] **LinkedIn** : URL du profil dans `site.linkedin` (`data/content.ts`)
+- [x] **LinkedIn** et **profil GitHub** : renseignés dans `site.linkedin` et `site.github`
 - [ ] **GitHub de CampusManager** : URL du dépôt dans le projet CampusManager (`github`)
 - [ ] **Photo** (optionnelle) : image dans `public/` + `about.photo`
 - [ ] **Captures d'écran** des projets (optionnelles) : images dans `public/` + `image` dans chaque projet

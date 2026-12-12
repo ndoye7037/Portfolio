@@ -67,8 +67,10 @@ export type SiteContent = {
     title: string;
     description: string;
     email: string;
-    /** Lien affiché seulement s'il est renseigné. */
+    /** Liens affichés seulement s'ils sont renseignés. */
     linkedin?: string;
+    /** Profil GitHub (différent du dépôt d'un projet). */
+    github?: string;
   };
   nav: NavItem[];
   hero: {
@@ -119,6 +121,8 @@ export type SiteContent = {
     monogram: string;
     homeLinkLabel: string;
     linkedinLabel: string;
+    githubLabel: string;
+    socialLinksLabel: string;
     newTabHint: string;
   };
   notFound: {
@@ -141,9 +145,8 @@ export const content: SiteContent = {
     description:
       "Développeuse Full Stack en recherche d'alternance, disponible immédiatement (3 semaines en entreprise / 1 en cours). API Symfony sécurisée, CI/CD et DevSecOps.",
     email: EMAIL,
-    // TODO Rokhaya : ajouter l'URL complète du profil LinkedIn.
-    // Tant que ce champ est absent, aucun lien LinkedIn n'est affiché.
-    linkedin: undefined,
+    linkedin: "https://www.linkedin.com/in/ndeye-rokhaya-ndoye-857582312",
+    github: "https://github.com/ndoye7037",
   },
 
   nav: [
@@ -340,6 +343,8 @@ export const content: SiteContent = {
     monogram: "NRN",
     homeLinkLabel: "Ndeye Rokhaya Ndoye, retour en haut de page",
     linkedinLabel: "LinkedIn",
+    githubLabel: "GitHub",
+    socialLinksLabel: "Mes profils",
     newTabHint: "(s'ouvre dans un nouvel onglet)",
   },
 

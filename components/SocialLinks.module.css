@@ -1,0 +1,56 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* ---------- Icônes seules (Footer) : cible tactile de 44 px ---------- */
+.icons {
+  gap: 0.5rem;
+}
+
+.icons .link {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.icons .link:hover {
+  border-color: var(--color-text);
+}
+
+.icons .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Icône + texte (À propos) : même style que les liens du site ---------- */
+.text {
+  gap: 0.75rem 1.5rem;
+}
+
+.text .link {
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-accent);
+}
+
+.text .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}

@@ -20,7 +20,7 @@ export default function Contact() {
           {contact.location} · {contact.mobility}
         </p>
 
-        {/* TODO Rokhaya : LinkedIn affiché seulement si site.linkedin est renseigné. */}
+        {/* LinkedIn affiché seulement si site.linkedin est renseigné (data/content.ts). */}
         {site.linkedin && (
           <a
             href={site.linkedin}

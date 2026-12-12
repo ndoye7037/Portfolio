@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { content } from "@/data/content";
 import Section from "../Section";
+import SocialLinks from "../SocialLinks";
 import styles from "./About.module.css";
 
 export default function About() {
@@ -25,6 +26,10 @@ export default function About() {
           {about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          {/* Liens texte (avec icône) vers LinkedIn et GitHub */}
+          <div className={styles.social}>
+            <SocialLinks variant="text" />
+          </div>
         </div>
 
         <div>
