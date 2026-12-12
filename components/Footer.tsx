@@ -2,7 +2,7 @@ import { content } from "@/data/content";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
-  const { site, footer } = content;
+  const { site, footer, ui } = content;
   // Année calculée au moment du build (le site est statique).
   const year = new Date().getFullYear();
 
@@ -21,7 +21,8 @@ export default function Footer() {
           {site.linkedin && (
             <li>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                {footer.linkedinLabel}
+                {ui.linkedinLabel}
+                <span className="sr-only"> {ui.newTabHint}</span>
               </a>
             </li>
           )}

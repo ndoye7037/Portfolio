@@ -1,16 +1,126 @@
 .hero {
-  padding-block: clamp(3rem, 10vw, 7rem);
+  padding-top: clamp(2.5rem, 8vw, 6rem);
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+}
+
+.badge {
+  padding: 0.375rem 0.875rem;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: var(--radius-pill);
 }
 
 .title {
-  font-size: clamp(2.75rem, 11vw, 7.5rem);
+  margin-top: 1.5rem;
+  font-size: clamp(2.75rem, 10.5vw, 7.5rem);
   font-weight: 800;
   line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 .role {
-  margin-top: 1.25rem;
-  max-width: 40ch;
-  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-  font-weight: 500;
+  margin-top: 1.5rem;
+  max-width: 34ch;
+  font-family: var(--font-title);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pitch {
+  margin-top: 1rem;
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-pill);
+}
+
+.primary {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.primary:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.secondary {
+  color: var(--color-text);
+}
+
+.secondary:hover {
+  background: var(--color-surface);
+}
+
+/* ------------------------------------------------------------------
+   Piste de course
+   ------------------------------------------------------------------ */
+.track {
+  width: 100%;
+  height: clamp(4.5rem, 10vw, 7.5rem);
+  margin-top: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.lanes line,
+.start {
+  stroke: var(--color-border);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.start {
+  stroke: var(--color-text-muted);
+  stroke-width: 3;
+}
+
+.runner {
+  stroke: var(--color-accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  /* pathLength=1 : la ligne mesure "1", on la cache puis on la dessine. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: run 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+@keyframes run {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mouvement réduit : la ligne est affichée directement, sans animation. */
+@media (prefers-reduced-motion: reduce) {
+  .runner {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

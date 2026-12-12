@@ -1,7 +1,38 @@
 import { content } from "@/data/content";
 import Section from "../Section";
+import styles from "./Contact.module.css";
 
-// Phase 3 : phrase, email en très grand (mailto), ville et mobilité.
+// Pas de formulaire (pas de backend) : un simple lien mailto.
 export default function Contact() {
-  return <Section id="contact" title={content.contact.heading} tone="deep" />;
+  const { contact, site, ui } = content;
+
+  return (
+    <Section id="contact" title={contact.heading} tone="deep">
+      <p className={styles.text}>{contact.text}</p>
+
+      <address className={styles.address}>
+        <p className={styles.label}>{contact.emailLabel}</p>
+        <a href={`mailto:${contact.email}`} className={styles.email}>
+          {contact.email}
+        </a>
+
+        <p className={styles.place}>
+          {contact.location} · {contact.mobility}
+        </p>
+
+        {/* TODO Rokhaya : LinkedIn affiché seulement si site.linkedin est renseigné. */}
+        {site.linkedin && (
+          <a
+            href={site.linkedin}
+            className={styles.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {ui.linkedinLabel}
+            <span className="sr-only"> {ui.newTabHint}</span>
+          </a>
+        )}
+      </address>
+    </Section>
+  );
 }

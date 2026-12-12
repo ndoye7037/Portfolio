@@ -1,0 +1,38 @@
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+}
+
+/* Compétences et technologies */
+.default {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/* "Projet personnel" : jaune, texte foncé */
+.accent {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+/* "Expérience professionnelle" : vert profond, texte clair */
+.deep {
+  background: var(--color-deep);
+  color: var(--color-on-deep);
+  font-weight: 600;
+}
+
+/* "En cours" : bordure en pointillés = pas terminé */
+.outline {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px dashed var(--color-text);
+  font-weight: 600;
+}

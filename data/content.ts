@@ -83,6 +83,7 @@ export type SiteContent = {
     heading: string;
     paragraphs: string[];
     timelineHeading: string;
+    timelineKindLabels: Record<TimelineItem["kind"], string>;
     timeline: TimelineItem[];
     /** Photo affichée seulement si elle est renseignée. */
     photo?: ImageInfo;
@@ -94,18 +95,20 @@ export type SiteContent = {
   projects: {
     heading: string;
     statusLabels: Record<ProjectStatus, string>;
+    stackLabel: string;
+    githubLabel: string;
     items: Project[];
   };
   contact: {
     heading: string;
     text: string;
+    emailLabel: string;
     email: string;
     location: string;
     mobility: string;
   };
   footer: {
     note: string;
-    linkedinLabel: string;
   };
   /** Textes d'interface (accessibilité, navigation). */
   ui: {
@@ -115,6 +118,8 @@ export type SiteContent = {
     menuClose: string;
     monogram: string;
     homeLinkLabel: string;
+    linkedinLabel: string;
+    newTabHint: string;
   };
   notFound: {
     title: string;
@@ -169,6 +174,10 @@ export const content: SiteContent = {
       "Je suis basée à Caluire-et-Cuire, mobile sur Lyon et Paris.",
     ],
     timelineHeading: "Parcours",
+    timelineKindLabels: {
+      education: "Formation",
+      work: "Expérience",
+    },
     timeline: [
       {
         period: "2025 – 2027",
@@ -264,6 +273,8 @@ export const content: SiteContent = {
       "in-progress": "En cours",
       professional: "Expérience professionnelle",
     },
+    stackLabel: "Technologies",
+    githubLabel: "Voir le code sur GitHub",
     items: [
       {
         name: "CampusManager",
@@ -311,6 +322,7 @@ export const content: SiteContent = {
   contact: {
     heading: "Contact",
     text: "Je cherche une alternance de développeuse Full Stack et je suis disponible immédiatement. Écrivez-moi, je réponds rapidement.",
+    emailLabel: "M'écrire par email",
     email: EMAIL,
     location: "Caluire-et-Cuire",
     mobility: "Mobilité : Lyon et Paris",
@@ -318,7 +330,6 @@ export const content: SiteContent = {
 
   footer: {
     note: "Site conçu avec Next.js.",
-    linkedinLabel: "LinkedIn",
   },
 
   ui: {
@@ -328,6 +339,8 @@ export const content: SiteContent = {
     menuClose: "Fermer le menu",
     monogram: "NRN",
     homeLinkLabel: "Ndeye Rokhaya Ndoye, retour en haut de page",
+    linkedinLabel: "LinkedIn",
+    newTabHint: "(s'ouvre dans un nouvel onglet)",
   },
 
   notFound: {
