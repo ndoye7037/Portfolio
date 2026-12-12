@@ -1,0 +1,23 @@
+# dépendances
+/node_modules
+
+# build Next.js
+/.next/
+/out/
+/build
+
+# divers
+.DS_Store
+*.pem
+npm-debug.log*
+
+# variables d'environnement (seul .env.example est versionné)
+.env*
+!.env.example
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

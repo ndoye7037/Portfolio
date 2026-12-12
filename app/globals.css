@@ -1,0 +1,155 @@
+/* ==================================================================
+   Variables : toutes les couleurs du site sont ici.
+   ================================================================== */
+:root {
+  /* Thème clair */
+  --color-bg: #f1f4ee;
+  --color-surface: #ffffff;
+  --color-text: #12241f;
+  --color-text-muted: #4c5e58;
+  --color-border: #cfd8d2;
+  --color-accent: #f2b705;
+  /* Texte posé sur le jaune : toujours foncé (le jaune n'est jamais utilisé
+     comme couleur de texte sur fond clair, contraste insuffisant). */
+  --color-on-accent: #12241f;
+  /* Vert profond de la section Contact (identique dans les deux thèmes). */
+  --color-deep: #17402f;
+  --color-on-deep: #f1f4ee;
+  /* Contour de focus clavier : contraste ≥ 3:1 avec le fond. */
+  --color-focus: #12241f;
+
+  /* Polices (définies par next/font dans app/layout.tsx) */
+  --font-title: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+
+  /* Mise en page */
+  --header-height: 4rem;
+  --content-width: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 0.75rem;
+  --radius-pill: 999px;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1815;
+    --color-surface: #15251f;
+    --color-text: #eaf0ec;
+    --color-text-muted: #9fb2aa;
+    --color-border: #28403a;
+    --color-focus: #f2b705;
+  }
+}
+
+/* ==================================================================
+   Base
+   ================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Les ancres ne passent pas sous la navigation fixe. */
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+/* ==================================================================
+   Accessibilité
+   ================================================================== */
+
+/* Focus clavier toujours visible (pas au clic souris). */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Texte lisible par les lecteurs d'écran uniquement. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mouvement réduit : on coupe défilement doux, transitions et animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================================================================
+   Utilitaire de mise en page
+   ================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
