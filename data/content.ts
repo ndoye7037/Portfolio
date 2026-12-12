@@ -160,7 +160,7 @@ export const content: SiteContent = {
     title: "Ndeye Rokhaya Ndoye",
     role: "Développeuse Full Stack, attentive à la sécurité de ce qu'elle construit.",
     pitch:
-      "Étudiante en Mastère Lead Developer Full Stack à l'EEMI, je conçois des applications web de l'API à l'interface, avec une API Symfony sécurisée et un pipeline CI/CD qui vérifie le code à chaque envoi.",
+      "Étudiante en Mastère Lead Developer IA NoCode à l'EEMI, je conçois des applications web de l'API à l'interface.",
     primaryCta: { label: "Voir mes projets", href: "#projects" },
     secondaryCta: { label: "Me contacter", href: "#contact" },
   },
@@ -168,9 +168,9 @@ export const content: SiteContent = {
   about: {
     heading: "À propos",
     paragraphs: [
-      "Après une Licence Pro en Génie Logiciel à l'ISI, au Sénégal, je poursuis un Mastère Lead Developer Full Stack à l'EEMI, à Lyon.",
-      "J'ai travaillé sur une plateforme web pour étudiants et enseignants, et j'ai animé des rituels Agile.",
-      "En dehors du code : course à pied et cuisine du monde.",
+      "Après une Licence Pro en Génie Logiciel, je poursuis un Mastère Lead Developer IA NoCode à l'EEMI, à Lyon.",
+      "Ce que j'aime dans le développement, c'est créer des choses utiles, bien pensées et qui tiennent la route.",
+      "J'aime particulièrement les projets où la rigueur technique rencontre une vraie réflexion produit, comprendre pourquoi on construit quelque chose, pas seulement comment.",
       "Je suis basée à Caluire-et-Cuire, mobile sur Lyon et Paris.",
     ],
     timelineHeading: "Parcours",
@@ -181,7 +181,7 @@ export const content: SiteContent = {
     timeline: [
       {
         period: "2025 – 2027",
-        title: "Mastère Lead Developer Full Stack",
+        title: "Mastère Lead Developer IA NoCode",
         organization: "EEMI (École Européenne des Métiers de l'Internet)",
         place: "Lyon",
         kind: "education",
