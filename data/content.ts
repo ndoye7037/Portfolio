@@ -349,7 +349,7 @@ export const content: SiteContent = {
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     socialLinksLabel: "Mes profils",
-    copyEmailLabel: "Copier mon email",
+    copyEmailLabel: "Copier l'email",
     copyEmailDone: "Email copié !",
     copyEmailError: "Copie impossible, voici l'email :",
     newTabHint: "(s'ouvre dans un nouvel onglet)",
