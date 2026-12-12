@@ -156,7 +156,7 @@ export const content: SiteContent = {
 
   hero: {
     badge:
-      "Alternance · disponible immédiatement · 3 semaines en entreprise / 1 en cours",
+      "En recherche d'alternance · disponible immédiatement · 3 semaines en entreprise / 1 en cours",
     title: "Ndeye Rokhaya Ndoye",
     role: "Développeuse Full Stack, attentive à la sécurité de ce qu'elle construit.",
     pitch:

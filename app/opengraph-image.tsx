@@ -17,7 +17,7 @@ async function loadGoogleFont(
   try {
     const url = `https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`;
     const css = await (await fetch(url)).text();
-    const fontUrl = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
+    const fontUrl = /src: url\((.+?)\) format\('(opentype|truetype)'\)/.exec(css)?.[1];
     if (!fontUrl) return null;
     const response = await fetch(fontUrl);
     return response.ok ? await response.arrayBuffer() : null;
@@ -69,7 +69,7 @@ export default async function OpenGraphImage() {
               padding: "10px 22px",
               background: "#f2b705",
               borderRadius: 999,
-              fontSize: 26,
+              fontSize: 21,
               fontWeight: 600,
             }}
           >
