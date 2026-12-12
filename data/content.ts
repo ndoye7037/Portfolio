@@ -123,6 +123,10 @@ export type SiteContent = {
     linkedinLabel: string;
     githubLabel: string;
     socialLinksLabel: string;
+    copyEmailLabel: string;
+    copyEmailDone: string;
+    /** Suivi de l'email, pour le copier à la main si la copie automatique échoue. */
+    copyEmailError: string;
     newTabHint: string;
   };
   notFound: {
@@ -345,6 +349,9 @@ export const content: SiteContent = {
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     socialLinksLabel: "Mes profils",
+    copyEmailLabel: "Copier mon email",
+    copyEmailDone: "Email copié !",
+    copyEmailError: "Copie impossible, voici l'email :",
     newTabHint: "(s'ouvre dans un nouvel onglet)",
   },
 

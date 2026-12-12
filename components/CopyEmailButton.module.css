@@ -1,0 +1,42 @@
+.wrapper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+/* Bouton présenté comme les liens LinkedIn / GitHub d'À propos. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* L'email reste sélectionnable pour une copie manuelle. */
+.email {
+  color: var(--color-text);
+  font-weight: 600;
+  user-select: all;
+}

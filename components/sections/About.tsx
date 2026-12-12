@@ -2,10 +2,11 @@ import Image from "next/image";
 import { content } from "@/data/content";
 import Section from "../Section";
 import SocialLinks from "../SocialLinks";
+import CopyEmailButton from "../CopyEmailButton";
 import styles from "./About.module.css";
 
 export default function About() {
-  const { about } = content;
+  const { about, site, ui } = content;
 
   return (
     <Section id="about" title={about.heading}>
@@ -26,9 +27,15 @@ export default function About() {
           {about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          {/* Liens texte (avec icône) vers LinkedIn et GitHub */}
+          {/* Liens texte (avec icône) vers LinkedIn et GitHub + bouton de copie de l'email */}
           <div className={styles.social}>
             <SocialLinks variant="text" />
+            <CopyEmailButton
+              email={site.email}
+              label={ui.copyEmailLabel}
+              doneLabel={ui.copyEmailDone}
+              errorLabel={ui.copyEmailError}
+            />
           </div>
         </div>
 
