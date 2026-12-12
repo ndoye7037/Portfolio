@@ -35,6 +35,12 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: site.name,
     url: siteUrl ? "/" : undefined,
+    // L'image vient de app/opengraph-image.tsx (ajoutée automatiquement par Next).
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
   },
   robots: { index: true, follow: true },
 };

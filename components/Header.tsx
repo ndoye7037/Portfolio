@@ -10,8 +10,10 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <a href="#home" className={styles.logo} aria-label={ui.homeLinkLabel}>
-          <span aria-hidden="true">{ui.monogram}</span>
+        {/* Nom accessible = texte visible "NRN" + précision pour lecteurs d'écran. */}
+        <a href="#home" className={styles.logo}>
+          {ui.monogram}
+          <span className="sr-only">, {ui.homeLinkLabel}</span>
         </a>
 
         <nav aria-label={ui.mainNavLabel} className={styles.desktopNav}>

@@ -19,11 +19,12 @@ export default function Projects() {
       <ol className={styles.list}>
         {projects.items.map((project, index) => (
           <li key={project.name}>
-            <article className={styles.card}>
-              {/* Numéro de couloir : décoratif. */}
-              <span className={styles.lane} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            {/* data-lane : numéro de couloir décoratif, affiché en CSS (::after),
+                donc ignoré par les lecteurs d'écran et les tests de contraste. */}
+            <article
+              className={styles.card}
+              data-lane={String(index + 1).padStart(2, "0")}
+            >
 
               <div className={styles.head}>
                 <Tag variant={statusVariant[project.status]}>
