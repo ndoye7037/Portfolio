@@ -1,0 +1,16 @@
+.hero {
+  padding-block: clamp(3rem, 10vw, 7rem);
+}
+
+.title {
+  font-size: clamp(2.75rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.role {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+}

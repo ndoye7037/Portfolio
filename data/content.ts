@@ -105,6 +105,21 @@ export type SiteContent = {
   };
   footer: {
     note: string;
+    linkedinLabel: string;
+  };
+  /** Textes d'interface (accessibilité, navigation). */
+  ui: {
+    skipLink: string;
+    mainNavLabel: string;
+    menuOpen: string;
+    menuClose: string;
+    monogram: string;
+    homeLinkLabel: string;
+  };
+  notFound: {
+    title: string;
+    text: string;
+    back: Link;
   };
 };
 
@@ -303,5 +318,21 @@ export const content: SiteContent = {
 
   footer: {
     note: "Site conçu avec Next.js.",
+    linkedinLabel: "LinkedIn",
+  },
+
+  ui: {
+    skipLink: "Aller au contenu",
+    mainNavLabel: "Navigation principale",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
+    monogram: "NRN",
+    homeLinkLabel: "Ndeye Rokhaya Ndoye, retour en haut de page",
+  },
+
+  notFound: {
+    title: "Page introuvable",
+    text: "Cette page n'existe pas. Le portfolio tient sur une seule page.",
+    back: { label: "Retour à l'accueil", href: "/" },
   },
 };

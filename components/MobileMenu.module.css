@@ -1,0 +1,96 @@
+/* Menu mobile : affiché seulement sous 48rem. */
+.wrapper {
+  display: block;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Icône : 3 barres (fermé) ou une croix (ouvert). Pas de transition. */
+.icon,
+.icon::before,
+.icon::after {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.icon {
+  position: relative;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.icon::before {
+  top: -6px;
+}
+
+.icon::after {
+  top: 6px;
+}
+
+.icon[data-open="true"] {
+  background: transparent;
+}
+
+.icon[data-open="true"]::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.icon[data-open="true"]::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.panel {
+  position: absolute;
+  inset: var(--header-height) 0 auto;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.list {
+  display: grid;
+  padding: 0.5rem var(--gutter) 1rem;
+}
+
+.link {
+  display: block;
+  padding: 0.875rem 0;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.list li:last-child .link {
+  border-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .wrapper {
+    display: none;
+  }
+}

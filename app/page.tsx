@@ -1,12 +1,27 @@
 import { content } from "@/data/content";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Skills from "@/components/sections/Skills";
+import Projects from "@/components/sections/Projects";
+import Contact from "@/components/sections/Contact";
 
-// Phase 1 : page minimale pour valider le socle (polices, couleurs, contenu).
-// Phase 2 : remplacée par Header + 5 sections + Footer.
 export default function Home() {
   return (
-    <main className="container">
-      <h1>{content.hero.title}</h1>
-      <p>{content.hero.role}</p>
-    </main>
+    <>
+      <a href="#main" className="skip-link">
+        {content.ui.skipLink}
+      </a>
+      <Header />
+      <main id="main" className="main">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
