@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { content } from "@/data/content";
+import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 // Polices téléchargées au build et servies par le site lui-même :
@@ -17,14 +18,10 @@ const instrument = Instrument_Sans({
   variable: "--font-instrument",
 });
 
-// TODO Rokhaya : renseigner NEXT_PUBLIC_SITE_URL (voir .env.example).
-// Sans elle, pas d'URL absolue dans l'Open Graph.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 const { site } = content;
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  metadataBase: new URL(siteUrl),
   title: site.title,
   description: site.description,
   authors: [{ name: site.name }],
@@ -34,7 +31,7 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     siteName: site.name,
-    url: siteUrl ? "/" : undefined,
+    url: "/",
     // L'image vient de app/opengraph-image.tsx (ajoutée automatiquement par Next).
   },
   twitter: {

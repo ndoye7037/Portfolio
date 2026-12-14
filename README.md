@@ -77,42 +77,20 @@ Copier `.env.example` en `.env.local` pour le développement local.
 
 | Variable | Rôle |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | URL publique du site (ex. `https://mon-domaine.fr`, sans slash final). Sert de `metadataBase` pour les URL absolues de l'Open Graph. |
+| `NEXT_PUBLIC_SITE_URL` | Facultative. URL publique du site (avec https://, sans slash final). Sert de `metadataBase` (URL absolues de l'Open Graph), au sitemap et à `robots.txt`. |
 
-Tant qu'elle est vide, le build affiche un avertissement `metadataBase`. Ce n'est pas bloquant.
+Vide, l'URL Vercel actuelle est utilisée (`https://portfolio01-peach-eight.vercel.app`, définie dans `lib/siteUrl.ts`). Il faut la renseigner seulement si le site change d'adresse, par exemple avec un nom de domaine personnalisé.
 
 ## Déploiement sur Vercel
 
+Le site est en ligne : https://portfolio01-peach-eight.vercel.app
+
 1. Pousser le dépôt sur GitHub.
 2. Sur [vercel.com](https://vercel.com), choisir **Add New → Project** puis importer le dépôt. Vercel détecte Next.js tout seul : aucun réglage de build à changer.
-3. Déployer.
-4. Une fois l'URL connue :
-   - dans Vercel, aller dans **Settings → Environment Variables**, ajouter `NEXT_PUBLIC_SITE_URL` avec l'URL du site, puis redéployer ;
-   - vérifier l'aperçu de partage, par exemple avec l'outil d'inspection de LinkedIn ;
-   - mesurer les performances réelles avec [PageSpeed Insights](https://pagespeed.web.dev/).
-5. Ajouter le sitemap (voir plus bas).
+3. Déployer. Ensuite, chaque `git push` sur `main` redéploie automatiquement.
+4. Vérifier l'aperçu de partage (par exemple avec l'outil d'inspection de LinkedIn) et mesurer les performances réelles avec [PageSpeed Insights](https://pagespeed.web.dev/).
 
-### Ajouter le sitemap (une fois l'URL connue)
-
-Créer `app/sitemap.ts` :
-
-```ts
-import type { MetadataRoute } from "next";
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  const url = process.env.NEXT_PUBLIC_SITE_URL;
-  return url ? [{ url, lastModified: new Date() }] : [];
-}
-```
-
-Puis, dans `app/robots.ts`, ajouter la ligne `sitemap` à l'objet retourné :
-
-```ts
-return {
-  rules: { userAgent: "*", allow: "/" },
-  sitemap: `${process.env.NEXT_PUBLIC_SITE_URL}/sitemap.xml`,
-};
-```
+Le sitemap (`app/sitemap.ts`) et `robots.txt` (`app/robots.ts`) utilisent la même URL.
 
 ## Accessibilité et qualité
 
@@ -143,7 +121,7 @@ Ce site a été développé avec **Claude Code**, l'assistant de programmation d
 
 - Tout le contenu : parcours, expériences, compétences, projets, textes, email.
 - Le cahier des charges : stack, structure, palette de couleurs, règles (pas d'information inventée, pas de téléphone, pas de faux lien).
-- Les décisions et corrections en cours de route : badge « disponible immédiatement » sans date de rentrée, Mastère à Lyon et non à Paris, pas de sitemap sans URL, pas de tests Vitest.
+- Les décisions et corrections en cours de route : badge « disponible immédiatement » sans date de rentrée, Mastère à Lyon et non à Paris, sitemap ajouté une fois l'URL connue, pas de tests Vitest.
 
 ### Ce qui a été proposé et écrit par l'IA
 
@@ -175,5 +153,5 @@ _À compléter par Rokhaya._
 - [ ] **Photo** (optionnelle) : image dans `public/` + `about.photo`
 - [ ] **Captures d'écran** des projets (optionnelles) : images dans `public/` + `image` dans chaque projet
 - [ ] **Statut réel de RunTrack** : reste « En cours » tant que ce n'est pas confirmé
-- [ ] **URL du site** : `NEXT_PUBLIC_SITE_URL` dans Vercel, puis ajout du sitemap
+- [x] **URL du site** et **sitemap** : https://portfolio01-peach-eight.vercel.app (`lib/siteUrl.ts`)
 - [ ] **Section « Ce que Rokhaya a vérifié et compris »** ci-dessus
