@@ -16,6 +16,16 @@ export default function Contact() {
           {contact.email}
         </a>
 
+        {/* Téléphone affiché seulement si contact.phone est renseigné (data/content.ts). */}
+        {contact.phone && (
+          <>
+            <p className={`${styles.label} ${styles.phoneLabel}`}>{contact.phone.label}</p>
+            <a href={contact.phone.href} className={styles.phone}>
+              {contact.phone.display}
+            </a>
+          </>
+        )}
+
         <p className={styles.place}>
           {contact.location} · {contact.mobility}
         </p>

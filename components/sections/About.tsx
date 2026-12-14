@@ -12,8 +12,7 @@ export default function About() {
     <Section id="about" title={about.heading}>
       <div className={styles.grid}>
         <div className={styles.text}>
-          {/* TODO Rokhaya : la photo s'affiche seulement si about.photo est
-              renseigné dans data/content.ts. Absente = rien n'est affiché. */}
+          {/* Photo affichée seulement si about.photo est renseigné (data/content.ts). */}
           {about.photo && (
             <Image
               src={about.photo.src}

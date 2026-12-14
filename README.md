@@ -61,7 +61,8 @@ Les champs optionnels laissés à `undefined` **ne sont pas affichés** : il n'y
 |---|---|
 | Changer mon LinkedIn ou mon GitHub | `site.linkedin` / `site.github` (icônes dans le Footer, liens dans À propos ; LinkedIn aussi dans Contact) |
 | Ajouter le lien GitHub de CampusManager | `github: "https://…"` dans le projet CampusManager |
-| Ajouter une photo | déposer l'image dans `public/` puis `about.photo: { src: "/photo.jpg", alt: "…", width: …, height: … }` |
+| Changer la photo | remplacer `public/photo-profil.jpeg`, puis mettre à jour `width`/`height` dans `about.photo` (recadrage 4/5 fait en CSS ; retirer le champ = plus de photo) |
+| Changer ou retirer le téléphone | `contact.phone` (`display` = texte visible, `href` = `tel:+33…`) ; supprimer le champ = plus de téléphone |
 | Ajouter une capture d'écran | déposer l'image dans `public/` puis `image: { src, alt, width, height }` dans le projet |
 | Changer le statut de RunTrack | `status: "personal"` (ou `"professional"`) au lieu de `"in-progress"` |
 | Ajouter une compétence | ajouter une chaîne dans `items` du groupe concerné |
@@ -119,9 +120,9 @@ Ce site a été développé avec **Claude Code**, l'assistant de programmation d
 
 ### Ce qui a été fourni par Rokhaya
 
-- Tout le contenu : parcours, expériences, compétences, projets, textes, email.
+- Tout le contenu : parcours, expériences, compétences, projets, textes, email, téléphone, photo.
 - Le cahier des charges : stack, structure, palette de couleurs, règles (pas d'information inventée, pas de téléphone, pas de faux lien).
-- Les décisions et corrections en cours de route : badge « disponible immédiatement » sans date de rentrée, Mastère à Lyon et non à Paris, sitemap ajouté une fois l'URL connue, pas de tests Vitest.
+- Les décisions et corrections en cours de route : badge « disponible immédiatement » sans date de rentrée, Mastère à Lyon et non à Paris, sitemap ajouté une fois l'URL connue, téléphone finalement ajouté dans la section Contact (choix de Rokhaya, malgré la règle de départ), pas de tests Vitest.
 
 ### Ce qui a été proposé et écrit par l'IA
 
@@ -150,7 +151,7 @@ _À compléter par Rokhaya._
 
 - [x] **LinkedIn** et **profil GitHub** : renseignés dans `site.linkedin` et `site.github`
 - [ ] **GitHub de CampusManager** : URL du dépôt dans le projet CampusManager (`github`)
-- [ ] **Photo** (optionnelle) : image dans `public/` + `about.photo`
+- [x] **Photo** : `public/photo-profil.jpeg` + `about.photo`
 - [ ] **Captures d'écran** des projets (optionnelles) : images dans `public/` + `image` dans chaque projet
 - [ ] **Statut réel de RunTrack** : reste « En cours » tant que ce n'est pas confirmé
 - [x] **URL du site** et **sitemap** : https://portfolio01-peach-eight.vercel.app (`lib/siteUrl.ts`)

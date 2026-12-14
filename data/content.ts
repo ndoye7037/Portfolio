@@ -106,6 +106,14 @@ export type SiteContent = {
     text: string;
     emailLabel: string;
     email: string;
+    /** Téléphone affiché seulement s'il est renseigné. */
+    phone?: {
+      label: string;
+      /** Texte visible, ex. "07 12 34 56 78". */
+      display: string;
+      /** Lien d'appel, format international, ex. "tel:+33712345678". */
+      href: string;
+    };
     location: string;
     mobility: string;
   };
@@ -213,9 +221,14 @@ export const content: SiteContent = {
         kind: "education",
       },
     ],
-    // TODO Rokhaya : ajouter une photo dans /public (ex. /public/photo.jpg)
-    // puis renseigner { src, alt, width, height }. Absente = rien n'est affiché.
-    photo: undefined,
+    // Photo dans /public. width/height = dimensions réelles du fichier
+    // (le recadrage 4/5 est fait en CSS). Retirer ce champ = plus de photo.
+    photo: {
+      src: "/photo-profil.jpeg",
+      alt: "Portrait de Ndeye Rokhaya Ndoye",
+      width: 720,
+      height: 1280,
+    },
   },
 
   skills: {
@@ -331,6 +344,12 @@ export const content: SiteContent = {
     text: "Je cherche une alternance de développeuse Full Stack et je suis disponible immédiatement. Écrivez-moi, je réponds rapidement.",
     emailLabel: "M'écrire par email",
     email: EMAIL,
+    // Ajouté à la demande de Rokhaya, uniquement dans la section Contact.
+    phone: {
+      label: "M'appeler",
+      display: "07 52 91 76 73",
+      href: "tel:+33752917673",
+    },
     location: "Caluire-et-Cuire",
     mobility: "Mobilité : Lyon et Paris",
   },

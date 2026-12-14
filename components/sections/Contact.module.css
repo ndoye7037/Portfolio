@@ -37,6 +37,27 @@
   color: var(--color-accent);
 }
 
+.phoneLabel {
+  margin-top: 0.75rem;
+}
+
+/* Téléphone : bien lisible, mais l'email reste l'action principale. */
+.phone {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+
+.phone:hover {
+  color: var(--color-accent);
+}
+
 .place {
   margin-top: 0.75rem;
   font-size: 1.0625rem;
